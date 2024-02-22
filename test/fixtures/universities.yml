@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  abbreviation: MyString
+  founded_at: 2024-02-22
+  website: MyString
+  country: MyString
+  state: MyString
+  city: MyString
+  email: MyString
+  phone: MyString
+  admin_email: MyString
+  description: MyString
+
+two:
+  name: MyString
+  abbreviation: MyString
+  founded_at: 2024-02-22
+  website: MyString
+  country: MyString
+  state: MyString
+  city: MyString
+  email: MyString
+  phone: MyString
+  admin_email: MyString
+  description: MyString
