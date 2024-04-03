@@ -1,5 +1,5 @@
 # Change these
-server '', port: 22, roles: %i[web app db], primary: true
+server '15.207.100.55', port: 22, roles: %i[web app db], primary: true
 
 set :repo_url,        'git@github.com:nirmal-vaja/University-Admin.git'
 set :application,     'Universirty-Admin'
