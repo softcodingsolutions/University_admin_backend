@@ -84,4 +84,6 @@ test:
 production:
   <<: *default
   database: UniversityAdmin_production
+  username: postgres
+  password: root
 
