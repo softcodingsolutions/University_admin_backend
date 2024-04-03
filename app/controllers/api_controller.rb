@@ -4,7 +4,6 @@ class ApiController < ApplicationController
   # include Pagy::Backend
   before_action :doorkeeper_authorize!
   # Skip checking CSRF token authenticity for API requests.
-  skip_before_action :verify_authenticity_token 
 
   # set responce type
   respond_to :json
