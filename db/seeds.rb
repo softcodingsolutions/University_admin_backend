@@ -7,9 +7,10 @@
 #   Character.create(name: "Luke", movie: movies.first)
 
 if User.where(is_admin: true).empty?
-  User.create!(email: "nirmalvaja123@gmail.com", password: "password", is_admin: true)
+  user = User.create!(email: 'jigna@softcodingsolutions.com', password: 'password', is_admin: true)
+  user.add_role(:admin)
 end
 
 if Doorkeeper::Application.count == 0
-  Doorkeeper::Application.create(name:"Doorkeeper Client", redirect_uri: "", scopes: "", confidential: false)
+  Doorkeeper::Application.create(name: 'Doorkeeper Client', redirect_uri: '', scopes: '', confidential: false)
 end
