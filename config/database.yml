@@ -83,7 +83,7 @@ test:
 #
 production:
   <<: *default
-  database: UniversityAdmin_production
+  database: universityadmin
   username: postgres
   password: root
 
