@@ -25,7 +25,6 @@ module Api
         # url = URI('http://localhost:4000/api/v1/users/create_super_admin')
 
         url = URI("#{@university.aws_url}/api/v1/users/create_super_admin")
-        binding.pry
         params = {
           user: {
             email: @university.admin_email,
@@ -46,8 +45,6 @@ module Api
 
         response = http.request(request)
 
-        binding.pry
-
         response = JSON.parse(response.body)
 
         if response['success']
@@ -59,8 +56,6 @@ module Api
         else
           render json: { message: response['error'] }, status: :ok
         end
-
-        #
       end
 
       def reject_university
@@ -74,7 +69,6 @@ module Api
 
       def create
         @university = University.new(university_params)
-        binding.pry
         return render json: { message: 'Aws url is empty' }, status: :unprocessable_entity if @university.aws_url.nil?
 
         if @university.save
