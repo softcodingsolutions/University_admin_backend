@@ -22,7 +22,10 @@ module Api
       def approve_university
         @university = University.find_by_id(params[:id])
         # if @university.update(status: :accepted)
-        url = URI('http://localhost:4000/api/v1/users/create_super_admin')
+        # url = URI('http://localhost:4000/api/v1/users/create_super_admin')
+
+        url = URI("#{@university.aws_url}/api/v1/users/create_super_admin")
+        binding.pry
         params = {
           user: {
             email: @university.admin_email,
@@ -71,6 +74,9 @@ module Api
 
       def create
         @university = University.new(university_params)
+        binding.pry
+        return render json: { message: 'Aws url is empty' }, status: :unprocessable_entity if @university.aws_url.nil?
+
         if @university.save
           render json: { university: @university, message: 'University has been registered.' }, status: :created
         else
@@ -91,7 +97,7 @@ module Api
 
       def university_params
         params.require(:university).permit(:name, :abbreviation, :founded_at, :website, :country, :state, :city,
-                                           :email, :phone, :admin_email, :description, :domain)
+                                           :email, :phone, :admin_email, :description, :domain, :aws_url)
       end
     end
   end

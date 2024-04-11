@@ -31,8 +31,6 @@
 # http://capistranorb.com/documentation/getting-started/configuration/
 # Feel free to add new variables to customise your setup.
 
-
-
 # Custom SSH Options
 # ==================
 # You may pass any option but keep in mind that net/ssh understands a
@@ -59,3 +57,10 @@
 #     auth_methods: %w(publickey password)
 #     # password: "please use keys"
 #   }
+
+set :smtp_address, 'smtp.gmail.com'
+set :smtp_port, 587
+set :smtp_user_name, ENV['GMAIL_USERNAME']
+set :smtp_password, ENV['GMAIL_PASSWORD']
+set :smtp_authentication, :login
+set :smtp_enable_starttls_auto, true
