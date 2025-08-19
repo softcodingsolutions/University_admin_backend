@@ -79,3 +79,4 @@ gem 'dotenv-rails', groups: %i[development test]
 gem 'pry-rails', group: :development
 gem 'rack-cors'
 gem 'rolify'
+gem 'aws-sdk-s3'
