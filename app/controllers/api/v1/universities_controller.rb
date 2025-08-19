@@ -40,6 +40,7 @@ module Api
         headers = { 'Content-Type' => 'application/json' }
 
         http = Net::HTTP.new(url.host, url.port)
+        http.use_ssl = (url.scheme == "https")  # 👈 enable SSL if needed
         request = Net::HTTP::Post.new(url.path, headers)
         request.body = params.to_json
 
