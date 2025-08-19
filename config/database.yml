@@ -83,7 +83,5 @@ test:
 #
 production:
   <<: *default
-  database: universityadmin
-  username: postgres
-  password: root
+  url: <%= ENV["DATABASE_URL"] %>
 
